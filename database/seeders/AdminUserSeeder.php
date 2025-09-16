@@ -15,7 +15,7 @@ class AdminUserSeeder extends Seeder
     public function run(): void
     {
         User::create([
-            'name' => 'Admin User',
+            'name' => 'SindangKasih Admin',
             'email' => 'sindangkasih25@gmail.com',
             'email_verified_at' => now(),
             'password' => Hash::make('SindangkasihAdmin'),
