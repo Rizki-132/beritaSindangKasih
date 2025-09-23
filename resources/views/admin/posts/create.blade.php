@@ -6,6 +6,16 @@
                 <h1 class="h3 card-title text-dark">Buat Berita Baru</h1>
                 <a href="{{ route('admin.dashboard') }}" class="btn btn-outline-secondary rounded-pill">Kembali ke Dashboard</a>
             </div>
+
+             @if (session('success'))
+                <script>
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Berhasil!',
+                        text: '{{ session('success') }}',
+                    });
+                </script>
+            @endif
             
             <form action="{{ route('admin.posts.store') }}" method="POST" enctype="multipart/form-data">
                 @csrf

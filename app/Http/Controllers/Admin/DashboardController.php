@@ -19,6 +19,12 @@ class DashboardController extends Controller
         return view('admin.dashboard', compact('posts'));
     }
 
+    public function tabelnews()
+    {
+        $posts = Post::latest()->get();
+        return view('admin.posts.tabelnews', compact('posts'));
+    }
+
     public function create()
     {
         return view('admin.posts.create');

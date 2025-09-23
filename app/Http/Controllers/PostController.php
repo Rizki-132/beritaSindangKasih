@@ -28,7 +28,7 @@ class PostController extends Controller
                             ->take(4)
                             ->get();
 
-        return view('show', compact('post', 'relatedPosts'));
+        return view('berita.show', compact('post', 'relatedPosts'));
     }
 
     // Menampilkan berita berdasarkan kategori
