@@ -8,7 +8,6 @@ use App\Models\Post;
 use App\Exports\PostsExport;
 use Maatwebsite\Excel\Facades\Excel;
 use Barryvdh\DomPDF\Facade\Pdf;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 
 class DashboardController extends Controller
@@ -19,11 +18,12 @@ class DashboardController extends Controller
         return view('admin.dashboard', compact('posts'));
     }
 
-    public function tabelnews()
+     public function tabelnews()
     {
         $posts = Post::latest()->get();
         return view('admin.posts.tabelnews', compact('posts'));
     }
+
 
     public function create()
     {
@@ -41,7 +41,6 @@ class DashboardController extends Controller
 
         $imagePath = null;
         if ($request->hasFile('image')) {
-            // Simpan gambar ke Google Drive
             $imagePath = $request->file('image')->store('berita', 'google');
         }
 
@@ -70,11 +69,9 @@ class DashboardController extends Controller
         ]);
 
         if ($request->hasFile('image')) {
-            // Hapus gambar lama jika ada
             if ($post->image) {
                 Storage::disk('google')->delete($post->image);
             }
-            // Simpan gambar baru ke Google Drive
             $imagePath = $request->file('image')->store('berita', 'google');
             $post->image = $imagePath;
         }
@@ -97,13 +94,11 @@ class DashboardController extends Controller
         return back()->with('success', 'Berita berhasil dihapus!');
     }
 
-    // Export ke Excel (memerlukan instalasi Maatwebsite/Excel)
     public function exportExcel()
     {
         return Excel::download(new PostsExport, 'berita.xlsx');
     }
 
-    // Export ke PDF (memerlukan instalasi barryvdh/laravel-dompdf)
     public function exportPdf()
     {
         $posts = Post::all();
